@@ -10,23 +10,29 @@
 ## 基本方針
 
 - 変更前に `.specify/memory/constitution.md` を確認する。
-- 仕様変更を含む作業は、`spec -> plan -> tasks` の成果物を先に用意する。
+- 仕様変更を含む作業は、`specify -> clarify -> plan -> tasks -> analyze -> implement` の順で進める。
 - 実装を先に進めない。先に不足ドキュメントを作る。
 
 ## 開始ゲート（毎回必須）
 
 1. `specify check`
-2. `SPECIFY_FEATURE=001-<feature> .specify/scripts/bash/check-prerequisites.sh --paths-only`
-3. `SPECIFY_FEATURE=001-<feature> .specify/scripts/bash/check-prerequisites.sh --json`
+2. `.specify/memory/constitution.md` を確認する。
+3. 対象機能の `spec.md / plan.md / tasks.md` が存在し、最新化されていることを確認する。
+4. 実装開始前は、フェーズに応じて公式フロー順で `speckit` コマンドを実行する。
+   - 仕様作成: `/speckit.specify`
+   - 不明点整理（必要時）: `/speckit.clarify`
+   - 設計: `/speckit.plan`
+   - タスク分解: `/speckit.tasks`
+   - 実装前分析（推奨）: `/speckit.analyze`
+   - 実装: `/speckit.implement`
 
-`--json` が失敗した場合は、欠けている成果物を作成してから実装に進む。
+公式参照:
+- https://github.com/github/spec-kit
 
 ## develop ブランチ運用
 
 - 当面は feature ブランチを作らず `develop` で進める。
-- そのため、Spec-Kit の参照先は `SPECIFY_FEATURE` 環境変数で明示する。
-- 例:
-  - `SPECIFY_FEATURE=001-core-workflow`
+- 公式フローを維持しつつ、変更単位は `specs/` 配下の成果物で管理する。
 
 ## 成果物ルール
 
