@@ -1,50 +1,59 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# event-reactor Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Kit 対象条件 (MUST)
+次のいずれかに該当する変更は、Spec-Kit の `spec -> plan -> tasks` を必須とする。
+- ユーザー向けの振る舞い、公開 API、イベント契約、データスキーマが変わる。
+- 複数コンポーネントにまたがる変更、または運用影響が高い変更を含む。
+- 仕様の解釈余地があり、レビューだけでは意図が固定できない。
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+該当しない場合のみ軽微変更フローを適用できる。判定に迷う場合は Spec-Kit 対象として扱う。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. 軽微変更の扱い (MUST)
+軽微変更は、振る舞い不変かつ影響が局所的な変更に限る。
+- 例: typo 修正、コメント/ドキュメント整備、非機能な内部リファクタ、設定値の明確化。
+- 非該当: 仕様変更、例外処理の意味変更、公開インターフェース変更、性能特性に影響する変更。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+軽微変更では完全な spec 文書を省略できるが、変更時に以下を必ず残す。
+- 変更意図 (1-3 行)
+- 影響範囲 (ファイル/モジュール)
+- 検証手順と結果
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. 緊急時の後追い仕様化 (MUST)
+障害対応やセキュリティ対応などで即時修正が必要な場合、実装先行を許可する。
+- 事前に残す最低情報: 事象、暫定対処、リスク、ロールバック条件。
+- 復旧後 24 時間以内に後追い spec を作成し、判断根拠と恒久対策を明文化する。
+- 復旧後 72 時間以内に plan/tasks を整備し、未完了項目を追跡可能にする。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### IV. 再現可能な検証 (MUST)
+すべての変更は、第三者が同じ手順で再現できる検証を伴う。
+- 実行コマンド、前提条件、期待結果を記録する。
+- 自動テストを優先し、手動確認が必要な場合は具体的観測点を明記する。
+- 不安定要素 (時刻、乱数、外部依存) は固定または隔離し、検証不能な状態で完了扱いにしない。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### V. ツール中立性 (MUST)
+仕様は特定ツール名ではなく、達成すべき契約と制約で記述する。
+- 入出力、失敗条件、性能要件、互換性要件をツール非依存で定義する。
+- 実装で特定ツールに依存する場合は、選定理由・代替案・移行条件を記録する。
+- ツール変更時も仕様契約が維持されることを検証で示す。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Workflow Requirements
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+変更は次の順で進める。
+1. 変更分類 (Spec-Kit 対象 or 軽微変更) を宣言する。
+2. 対象に応じた成果物を作成する。
+3. 再現可能な検証を実施し、結果を記録する。
+4. レビューで本 Constitution への準拠を確認する。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- 本 Constitution は、運用上の他ガイドより優先される。
+- 例外運用は理由・期間・解消計画を明記した場合のみ許可する。
+- 改訂は Pull Request ベースで行い、適用日と変更理由を必ず記録する。
+- バージョンは Semantic Versioning に従う。
+  - MAJOR: 原則の削除/再定義
+  - MINOR: 原則や手順の追加
+  - PATCH: 文言修正や明確化のみ
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-02-14 | **Last Amended**: 2026-02-14
