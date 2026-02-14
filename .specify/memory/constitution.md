@@ -48,7 +48,6 @@
 
 ## Governance
 
-- 本 Constitution は、運用上の他ガイドより優先される。
 - 例外運用は理由・期間・解消計画を明記した場合のみ許可する。
 - 改訂は Pull Request ベースで行い、適用日と変更理由を必ず記録する。
 - バージョンは Semantic Versioning に従う。
@@ -56,4 +55,4 @@
   - MINOR: 原則や手順の追加
   - PATCH: 文言修正や明確化のみ
 
-**Version**: 1.0.0 | **Ratified**: 2026-02-14 | **Last Amended**: 2026-02-14
+**Version**: 1.0.1 | **Ratified**: 2026-02-14 | **Last Amended**: 2026-02-14
